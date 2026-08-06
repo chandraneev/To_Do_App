@@ -1,0 +1,37 @@
+require("dotenv").config();
+const express=require ('express');
+const mongoose=require('mongoose');
+const cors=require('cors');
+const session=require("express-session");
+const {MongoStore}=require("connect-mongo");
+const todoRoutes=require("./Router/TodoRouter");
+const userRoutes=require("./Router/UserRouter");
+
+const app=express();
+
+app.use(cors({
+    origin: process.env.Frontend_url,
+    credentials: true,
+}));
+app.use(express.json());
+app.use(express.urlencoded({extended:true}));
+
+mongoose.connect(process.env.DB_Path).then(()=> console.log("connected")).catch((err)=>console.log(err));
+
+app.use(
+    session({
+        secret:process.env.Session_secret,
+        resave:false,
+        saveUninitialized:false,
+        store: MongoStore.create({mongoUrl: process.env.DB_Path,}),
+        cookie:{maxAge: 24 * 60 * 60 * 1000,},
+    })
+);
+app.use(userRoutes);
+app.use(todoRoutes);    
+
+const PORT= process.env.PORT || 3000;
+
+app.listen(PORT,()=>{
+    console.log(`Server running at http://localhost:${PORT}`);
+});
