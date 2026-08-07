@@ -10,20 +10,20 @@ const userRoutes=require("./Router/UserRouter");
 const app=express();
 
 app.use(cors({
-    origin: process.env.Frontend_url,
+    origin: process.env.FRONTEND_URL,
     credentials: true,
 }));
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 
-mongoose.connect(process.env.DB_Path).then(()=> console.log("connected")).catch((err)=>console.log(err));
+mongoose.connect(process.env.DB_PATH).then(()=> console.log("connected")).catch((err)=>console.log(err));
 
 app.use(
     session({
-        secret:process.env.Session_secret,
+        secret:process.env.SESSION_SECRET,
         resave:false,
         saveUninitialized:false,
-        store: MongoStore.create({mongoUrl: process.env.DB_Path,}),
+        store: MongoStore.create({mongoUrl: process.env.DB_PATH,}),
         cookie:{maxAge: 24 * 60 * 60 * 1000,},
     })
 );
