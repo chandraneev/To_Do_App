@@ -17,6 +17,7 @@ function App() {
     const result = await handlelogout();
     if(result.success){
       alert(result.message);
+      navigate("/login");
       return;
     }
   };
