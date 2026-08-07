@@ -12,7 +12,7 @@ export function Todoprovider({children}){
    useEffect(()=>{
      const Checkauth = async()=>{
       const response=await
-      fetch("http://localhost:3000/check-auth", {credentials: "include"});
+      fetch(`${import.meta.env.VITE_API_URL}/check-auth`, {credentials: "include"});
       if(response.ok){
         const data = await response.json();
         setisloggedin(data.isloggedin);
@@ -29,7 +29,7 @@ export function Todoprovider({children}){
    useEffect(()=>{
      const fetchtodos = async()=>{
       const response=await
-      fetch("http://localhost:3000/todo", {credentials: "include"});
+      fetch(`${import.meta.env.VITE_API_URL}/todo`, {credentials: "include"});
       const data = await response.json();
       settodoitems(data);
     }
@@ -39,7 +39,8 @@ export function Todoprovider({children}){
 
 
   let addnewitem = async(formdata)=>{
-    let response = await fetch("http://localhost:3000/todo",{
+    let response = await fetch(`${import.meta.env.VITE_API_URL}/todo`,
+      {
       method:"POST",
       credentials: "include",
       headers:{
@@ -63,7 +64,7 @@ export function Todoprovider({children}){
 
   
   let deleteitem=async(todoid)=>{
-    await fetch(`http://localhost:3000/todo/${todoid}`,
+    await fetch(`${import.meta.env.VITE_API_URL}/todo/${todoid}`,
       {
       method:"DELETE",
       credentials: "include"
@@ -76,7 +77,8 @@ export function Todoprovider({children}){
 
   let updateitem= async(id, completed)=>{
     let newstatus=!completed;
-    const response=await fetch(`http://localhost:3000/todo/${id}`,{
+    const response=await fetch(`${import.meta.env.VITE_API_URL}/todo/${id}`,
+      {
       method:"PUT",
       credentials: "include",
       headers:{
@@ -94,7 +96,8 @@ export function Todoprovider({children}){
 
 
     async function Registeruser(formdata) {
-        const res = await fetch("http://localhost:3000/registration",{
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/registration`,
+          {
             method:"POST",
             headers:{ "Content-Type":"application/json"},
             body: JSON.stringify(formdata),
@@ -116,7 +119,7 @@ export function Todoprovider({children}){
 
 
     async function Loginuser(formdata){
-         const res = await fetch("http://localhost:3000/login",{
+         const res = await fetch(`${import.meta.env.VITE_API_URL}/login`,{
             method:"POST",
             credentials: "include",
             headers:{ "Content-Type":"application/json"},
@@ -139,7 +142,7 @@ export function Todoprovider({children}){
 
 
   async function handlelogout() {
-         const res = await fetch("http://localhost:3000/logout",{
+         const res = await fetch(`${import.meta.env.VITE_API_URL}/logout`,{
             method:"POST",
             credentials: "include",
         });
