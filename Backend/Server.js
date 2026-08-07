@@ -8,6 +8,7 @@ const todoRoutes=require("./Router/TodoRouter");
 const userRoutes=require("./Router/UserRouter");
 
 const app=express();
+app.set("trust proxy", 1);
 
 app.use(cors({
     origin: process.env.FRONTEND_URL,
@@ -24,7 +25,11 @@ app.use(
         resave:false,
         saveUninitialized:false,
         store: MongoStore.create({mongoUrl: process.env.DB_PATH,}),
-        cookie:{maxAge: 24 * 60 * 60 * 1000,},
+        cookie:{maxAge: 24 * 60 * 60 * 1000,
+            httpOnly: true,
+            secure: true,
+            sameSite:none,
+        },
     })
 );
 app.use(userRoutes);
