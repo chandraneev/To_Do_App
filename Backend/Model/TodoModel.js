@@ -6,7 +6,7 @@ const todoSchema=new mongoose.Schema({
         required:true,
     },
     tododate:{
-        type:Date,
+        type:String,
         required:true,
     },
     todotime:{
