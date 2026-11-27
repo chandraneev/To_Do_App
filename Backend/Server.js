@@ -26,11 +26,7 @@ app.use(
         resave:false,
         saveUninitialized:false,
         store: MongoStore.create({mongoUrl: process.env.DB_PATH,}),
-        cookie:{maxAge: 24 * 60 * 60 * 1000,
-            httpOnly: true,
-            secure: true,
-            sameSite:"none",
-        },
+        cookie:{maxAge: 24 * 60 * 60 * 1000},
     })
 );
 app.use(userRoutes);

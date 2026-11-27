@@ -7,6 +7,7 @@ import "./App.css";
 import { FaToggleOff } from "react-icons/fa6";
 import { Todoitemstore } from "./store/todo_item_store";
 import { Link, useNavigate } from "react-router-dom";
+import { MdAccountCircle } from "react-icons/md";
 
 
 function App() {
@@ -25,9 +26,10 @@ function App() {
   
   return<>
   <div className="col-2" id="reglog">
-    {isloggedin ? (<button className="btn btn-outline-danger" id="logout" onClick={Logoutbtn}>Logout</button>) : 
-    (<><Link to="/registration"><button className="btn btn-primary">Register</button></Link> 
-    <Link to="/login"><button className="btn btn-primary">Login</button></Link></>)}
+    {isloggedin ? (<><h5 className="logo"><i>what<b>TODO</b></i></h5><div className="logbtn"><Link to="/account"><MdAccountCircle className='icon'/></Link>
+    <button className="btn btn-outline-danger" id="logout" onClick={Logoutbtn}>Logout</button></div></>) : 
+    (<><h6 className="logo"><i>what<b>TODO</b></i></h6><div className="logbtn2"><Link to="/registration"><button className="btn btn-primary">Register</button></Link> 
+    <Link to="/login"><button className="btn btn-primary">Login</button></Link></div></>)}
   </div>
   <center>
     <Heading></Heading>

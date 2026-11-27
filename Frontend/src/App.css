@@ -18,9 +18,7 @@ input{
 .row{
     margin: 10px;
 }
-.btn{
-    width: 80px;
-}
+
 .box{
     height: 100%;
     width: 100%;
@@ -31,6 +29,8 @@ input{
     height: 100%;
     width: 95%;
     color: white;
+    font-weight: bold;
+    margin-top: 30px;
 }
 .con1{
     height: 100%;
@@ -44,32 +44,156 @@ input{
 #reglog{
     width: 100%;
     display: flex;
-    justify-content: flex-end;
+    justify-content:space-between;
+    align-items: center;
     gap:17px;
     padding: 10px;
 }
-#logout{
+.logo{
+    color: rgb(162 23 160);
+    margin-left: 2%;
+}
+.logbtn{
+    display: flex;
+    justify-content: space-around;
     width: 10%;
+}
+.logbtn2{
+    width: 13%;
+    display: flex;
+    justify-content: space-around;
 }
 .col-5{
     display: flex;
     align-items: center;
 }
+.inputtxt{
+    height: 100%;
+}
 .regiscon{
-    height: 50%;
     width: 50%;
     margin-left: 25%;
     margin-top: 6%;
-    padding: 2%;
-    border-radius: 15px;
-    color: white;
+    color: rgb(162 23 160);
+    background-color: black;
+    border-radius: 10px;
+    padding: 20px;
+}
+#btnclr{
+    background-color: rgb(162 23 160);
+    color: black;
+    border: 2px solid rgb(162 23 160) ;
+    font-weight: bold;
+    display: flex;
+}
+#btnclr:hover{
+    transform: scale(1.1);
+}
+.decor{
+    text-decoration: none;
 }
 .logincon{
-    height: 50%;
     width: 50%;
     margin-left: 25%;
     margin-top: 15%;
     padding: 2%;
-    border-radius: 20px;
+    background-color: black;
+    border-radius: 10px;
     color: white;
+}
+.clr{
+    color: rgb(162 23 160);
+}
+.icon{
+    color: rgb(162 23 160);
+    font-size: 40px;
+}
+.icon:hover{
+    transform: scale(1.1);
+}
+.icon1{
+    color: rgb(162 23 160);
+    font-size: 20px;
+    margin-right: 10px;
+}
+.icon2{
+    margin-right: 6px;
+}
+.outerdiv{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+#innerdivleftinfo{
+    width: 38%;
+    display: flex;
+    flex-direction: column;
+    justify-content:start;
+    align-items: center;
+    gap: 20px;
+    margin-top: 4%;
+}
+#innerdivrightacc{
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: rgb(162 23 160);
+    border-radius:5px;
+    gap: 5px;
+    margin-top: 4%;
+}
+.innerdiv1{
+    width: 80%;
+}
+#upperdiv{
+    background-color: black;
+    border-radius: 5px;
+    border: 2px solid rgb(162 23 160);
+}
+#lowerdiv1{
+    color: rgb(162 23 160);
+    background-color: black;
+    border: 2px solid rgb(162 23 160);
+}
+.welmsg1{
+    color: rgb(162 23 160);
+    padding-left: 12px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+.profilepic{
+    font-size: 80px;
+    color: rgb(162 23 160);
+}
+.userinfodiv{
+    width: 100%;
+    height: 80%;
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    background-color: black;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+#information1, #information2, #information4, #information8, #information9{
+    padding-bottom: 20px;
+}
+#infoname1, #infoname2, #infoname4, #infoname8, #infoname9{
+    font-weight: bold;
+}
+.button{
+    color: black;
+    font-weight: 600;
+    background-color: rgb(162 23 160);
+    border: 2px solid rgb(162 23 160);
+    border-radius: 5px;
+    padding: 5px;
+}
+.button:hover{
+    transform: scale(1.1);
+}
+.btn-success{
+    width: 75px;
 }

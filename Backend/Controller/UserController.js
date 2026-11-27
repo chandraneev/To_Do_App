@@ -27,8 +27,18 @@ exports.Login = async(req, res)=>{
         return res.status(401).json({message:"user not valid"});
     }
     req.session.userid= user._id;
-    res.status(200).json({message:"Login successful"});
+    res.status(200).json({message:"Login successful",user});
+}
 
+
+exports.Updateuser = async(req, res)=>{
+    const errors= validationResult(req);
+    if(!errors.isEmpty()){
+        return res.status(400).json({errors:errors.array()});
+    }
+    const {firstname,lastname,email,citystate,gender}=req.body;
+    const user = await User.findByIdAndUpdate(req.session.userid,{firstname,lastname,email,citystate,gender},{returnDocument:"after"});
+    res.status(200).json({message:"Update successful",user});
 }
 
 

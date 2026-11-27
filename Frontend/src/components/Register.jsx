@@ -60,9 +60,9 @@ function Registration(){
     <input type="text" className="form-control" id="inputZip" ref={genderRef} required/>
   </div>
   <div className="col-12">
-    <button type="submit" className="btn btn-primary">Register</button>
+    <button type="submit" className="btn btn-primary" id="btnclr">Register</button>
   </div>
-   <p>Already have a account?{" "}<Link to="/login">Login</Link></p>
+   <p>Already have a account?{" "}<Link to="/login" className="decor">Login</Link></p>
 </form>
     </div>
 }

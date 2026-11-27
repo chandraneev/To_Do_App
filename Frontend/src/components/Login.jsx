@@ -28,18 +28,18 @@ function Login(){
     return<div className="logincon">
     <form onSubmit={handlesublog}>
   <div class="row mb-3">
-    <label class="col-sm-2 col-form-label">Email</label>
+    <label class="col-sm-2 col-form-label clr">Email</label>
     <div class="col-sm-10">
       <input type="email" class="form-control" id="inputEmail3" ref={emailRef} required/>
     </div>
   </div>
   <div class="row mb-3">
-    <label class="col-sm-2 col-form-label">Password</label>
+    <label class="col-sm-2 col-form-label clr">Password</label>
     <div class="col-sm-10">
       <input type="password" class="form-control" id="inputPassword3" ref={passwordRef} required/>
     </div>
   </div>
-  <button type="submit" class="btn btn-primary">Login</button>
+  <button type="submit" class="btn btn-primary" id="btnclr">Login</button>
 </form>
     </div>
 }

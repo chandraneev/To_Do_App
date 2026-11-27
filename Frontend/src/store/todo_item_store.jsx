@@ -6,16 +6,18 @@ export let Todoitemstore = createContext([]);
 export function Todoprovider({children}){
     const [todoitems,settodoitems] = useState([]);
     const [isloggedin,setisloggedin] = useState(false);
+    const [userdata,setuserdata] = useState(null);
 
 
 
    useEffect(()=>{
      const Checkauth = async()=>{
-      const response=await
+        const response=await
       fetch(`${import.meta.env.VITE_API_URL}/check-auth`, {credentials: "include"});
       if(response.ok){
         const data = await response.json();
         setisloggedin(data.isloggedin);
+        setuserdata(data.user);
       }
         else{
           setisloggedin(false);
@@ -26,12 +28,18 @@ export function Todoprovider({children}){
 
 
 
+
    useEffect(()=>{
      const fetchtodos = async()=>{
       const response=await
       fetch(`${import.meta.env.VITE_API_URL}/todo`, {credentials: "include"});
       const data = await response.json();
-      settodoitems(data);
+      if (response.ok) {
+            settodoitems(data);
+        } else {
+            alert(data.message);
+            settodoitems([]);
+        }
     }
     fetchtodos();
   },[]);
@@ -94,7 +102,6 @@ export function Todoprovider({children}){
   };
 
 
-
     async function Registeruser(formdata) {
         const res = await fetch(`${import.meta.env.VITE_API_URL}/registration`,
           {
@@ -127,6 +134,8 @@ export function Todoprovider({children}){
         });
         const data = await res.json();
         if(res.ok){
+          setisloggedin(true);
+          setuserdata(data.user);
           return {
             success:true,
             message:data.message,
@@ -137,6 +146,30 @@ export function Todoprovider({children}){
             message:data.message,
      };
         }
+    }
+
+
+
+    async function Updateuser(formdata) {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/edit-info`,
+          {
+            method:"PUT",
+            credentials: "include",
+            headers:{ "Content-Type":"application/json"},
+            body: JSON.stringify(formdata),
+        });
+        const data = await res.json();
+        if(!res.ok){
+        return{
+         success:false,
+         message:data.errors.map(err=>err.msg).join("\n"),
+      };
+    }
+    setuserdata(data.user);
+     return{
+        success:true,
+        message:data.message,
+     }
     }
 
 
@@ -160,5 +193,5 @@ export function Todoprovider({children}){
             }
     }
 
-    return <Todoitemstore.Provider value={{todoitems, isloggedin, setisloggedin, addnewitem, deleteitem, updateitem, Registeruser, Loginuser, handlelogout}}>{children}</Todoitemstore.Provider>
+    return <Todoitemstore.Provider value={{todoitems, isloggedin,userdata, setisloggedin, addnewitem, deleteitem, updateitem, Registeruser, Loginuser, Updateuser, handlelogout}}>{children}</Todoitemstore.Provider>
 }

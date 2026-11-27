@@ -5,6 +5,8 @@ import { Todoprovider } from './store/todo_item_store';
 import App from './App';
 import Registration from './components/Register';
 import Login from './components/Login';
+import Account from './components/Account';
+import Editform from './components/Editinfo';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 const router = createBrowserRouter([
@@ -23,6 +25,14 @@ const router = createBrowserRouter([
   {
      path:"/todo",
     element:<App/>,
+  },
+  {
+     path:"/account",
+    element:<Account/>,
+  },
+  {
+     path:"/edit-info",
+    element:<Editform/>,
   },
 ])
 

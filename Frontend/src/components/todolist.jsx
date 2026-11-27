@@ -11,7 +11,7 @@ function Todolist({todoname, tododate, todotime, todoid, completed}){
     <div className="row">
     <div className="col-5">
         <input type="radio" checked={completed} onChange={()=> updateitem(todoid, completed)}
-         style={{accentColor:"green", width:"30px", height:"30px"}}/>
+         style={{accentColor:"rgb(162 23 160)", width:"30px", height:"30px"}}/>
         
         <div className=" box">{todoname}</div>
     </div>

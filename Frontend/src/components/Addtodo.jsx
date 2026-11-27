@@ -36,15 +36,15 @@ function AddTodo(){
     <form className="row"  onSubmit={handlebtnclick}>
 
     <div className="col-5">
-      <input type="text" ref={todonameelement} placeholder="Enter To-Do Here" required/>
+      <input type="text" className="inputtxt" ref={todonameelement} placeholder="Enter To-Do Here" required/>
     </div>
 
     <div className="col-3">
-      <input type="date" ref={tododateelement} required />
+      <input type="date" className="inputtxt" ref={tododateelement} required />
     </div>
 
     <div className="col-2">
-      <input type="time" ref={todotimeelement} required/>
+      <input type="time" className="inputtxt" ref={todotimeelement} required/>
     </div>
 
     <div className="col-2">

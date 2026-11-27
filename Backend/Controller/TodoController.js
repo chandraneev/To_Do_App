@@ -9,6 +9,9 @@ exports.CreateTodo=async(req,res)=>{
 }
 
 exports.GetTodos=async(req,res)=>{
+    if(!req.session.userid){
+        return res.status(404).json({message:"user not found"});
+    }
     const todos=await Todo.find({user: req.session.userid});
     res.status(200).json(todos);
 }
