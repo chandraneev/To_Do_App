@@ -22,7 +22,7 @@ function Todolist({todoname, tododate, todotime, todoid, completed}){
         <div className=" box">{todotime}</div>
     </div>
     <div className="col-2">
-      <button type="button" className="btn btn-danger" onClick={()=>deleteitem(todoid)}>Delete</button>
+      <button type="button" className="btn btn-outline-danger" onClick={()=>deleteitem(todoid)}>Delete</button>
     </div>
   </div>
   </>

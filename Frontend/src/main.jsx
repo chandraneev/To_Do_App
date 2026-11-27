@@ -7,6 +7,8 @@ import Registration from './components/Register';
 import Login from './components/Login';
 import Account from './components/Account';
 import Editform from './components/Editinfo';
+import Forgotpass from './components/Forgotpass';
+import About from './components/About';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 const router = createBrowserRouter([
@@ -33,6 +35,14 @@ const router = createBrowserRouter([
   {
      path:"/edit-info",
     element:<Editform/>,
+  },
+  {
+     path:"/forgot-password",
+    element:<Forgotpass/>,
+  },
+  {
+     path:"/about",
+    element:<About/>,
   },
 ])
 

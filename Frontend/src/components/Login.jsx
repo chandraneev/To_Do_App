@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useRef, useContext } from "react";
 import { Todoitemstore } from "../store/todo_item_store";
 
@@ -25,7 +25,8 @@ function Login(){
     }
 
 
-    return<div className="logincon">
+    return<>
+    <div className="logincon">
     <form onSubmit={handlesublog}>
   <div class="row mb-3">
     <label class="col-sm-2 col-form-label clr">Email</label>
@@ -42,6 +43,10 @@ function Login(){
   <button type="submit" class="btn btn-primary" id="btnclr">Login</button>
 </form>
     </div>
+    <div className="forgotpass">
+      <Link to="/forgot-password" className="decor">Forgot Password</Link>
+    </div>
+    </>
 }
 
 export default Login;

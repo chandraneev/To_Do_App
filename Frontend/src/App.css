@@ -48,6 +48,8 @@ input{
     align-items: center;
     gap:17px;
     padding: 10px;
+    background-color: rgb(26, 26, 26);
+    margin-bottom: 20px;
 }
 .logo{
     color: rgb(162 23 160);
@@ -56,7 +58,7 @@ input{
 .logbtn{
     display: flex;
     justify-content: space-around;
-    width: 10%;
+    width: 20%;
 }
 .logbtn2{
     width: 13%;
@@ -69,6 +71,7 @@ input{
 }
 .inputtxt{
     height: 100%;
+    border: 3px solid rgb(162 23 160);
 }
 .regiscon{
     width: 50%;
@@ -106,7 +109,7 @@ input{
 }
 .icon{
     color: rgb(162 23 160);
-    font-size: 40px;
+    font-size: 26px;
 }
 .icon:hover{
     transform: scale(1.1);
@@ -152,10 +155,15 @@ input{
     border-radius: 5px;
     border: 2px solid rgb(162 23 160);
 }
-#lowerdiv1{
+#lowerdiv1,#lowerdiv6{
     color: rgb(162 23 160);
     background-color: black;
     border: 2px solid rgb(162 23 160);
+}
+#lowerdiv6:hover{
+    color: black;
+    background-color: red;
+    font-weight: bold;
 }
 .welmsg1{
     color: rgb(162 23 160);
@@ -196,4 +204,45 @@ input{
 }
 .btn-success{
     width: 75px;
+}
+.forgotpass{
+    width: 50%;
+    margin-left: 25%;
+    margin-top: 1%;
+    display: flex;
+    justify-content: end;
+}
+.aboutouter{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    margin-top: 130px;
+}
+.aboutinner{
+    width: 80%;
+    color: rgb(162 23 160);
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+}
+.innerleft{
+    width: 20%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+.innerright{
+    width: 80%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(12, 12, 12);;
+    border-radius: 10px;
+    padding: 20px;
 }

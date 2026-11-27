@@ -4,10 +4,20 @@ import { Link, useNavigate } from "react-router-dom";
 import { MdAccountCircle } from "react-icons/md";
 import { FaCircleInfo } from "react-icons/fa6";
 import { FaUserEdit } from "react-icons/fa";
+import { LuLogOut } from "react-icons/lu";
 
 function Account(){
     const navigate =useNavigate();
-    let {userdata} = useContext(Todoitemstore);
+    let {handlelogout,userdata} = useContext(Todoitemstore);
+
+    async function Logoutbtn(){
+    const result = await handlelogout();
+    if(result.success){
+      alert(result.message);
+      navigate("/login");
+      return;
+    }
+  };
 
     return<>
     <div className='outerdiv'>
@@ -20,6 +30,7 @@ function Account(){
         <div className='innerdiv1'>
           <ul className="list-group">
             <li className="list-group-item" id="lowerdiv1"><FaCircleInfo className='icon1'/>My Information</li>
+            <li className="list-group-item" id="lowerdiv6" onClick={Logoutbtn}><LuLogOut className='icon1'/>Logout</li>
           </ul>
         </div>
       </div>
