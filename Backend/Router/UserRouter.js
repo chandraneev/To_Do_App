@@ -7,8 +7,8 @@ const {checkauth}=require("../middleware/Auth");
 
 Router.post("/registration", Registervalidator, userController.Register);
 Router.post("/login",userController.Login);
-Router.put("/edit-info", userController.Updateuser,isLogin);
+Router.put("/edit-info", isLogin, userController.Updateuser);
 Router.post("/logout",userController.Logout);
-Router.get("/check-auth",checkauth);
+Router.get("/check-auth", isLogin, checkauth);
 
 module.exports=Router;
